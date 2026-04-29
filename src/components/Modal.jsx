@@ -15,34 +15,36 @@ function Modal({ onConfirm, message }) {
     <>
       <button
         onClick={openModal}
-        className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded text-sm"
-        aria-label="Abrir confirmación"
+        className="text-red-400 hover:text-red-300 text-sm font-medium"
+        aria-label="Quitar de favoritos"
       >
-        Quitar de favoritos
+        Quitar
       </button>
 
       <dialog
         ref={dialogRef}
-        className="rounded-xl p-6 bg-gray-800 text-white w-80 backdrop:bg-black/50"
+        className="rounded-2xl p-6 bg-white text-gray-800 w-80 shadow-2xl backdrop:bg-black/50"
       >
-        <p className="text-center text-3xl mb-2">🚨</p>
-        <p className="text-center mb-2 text-lg font-bold">¿Estás seguro?</p>
-        <p className="text-center text-gray-400 text-sm mb-6">{message || '¿Estás seguro?'}</p>
+        <div className="flex flex-col items-center text-center gap-3">
+          <div className="text-4xl">⚠️</div>
+          <h2 className="text-lg font-bold">Quitar de favoritos?</h2>
+          <p className="text-gray-500 text-sm">{message}</p>
 
-        <div className="flex flex-col gap-3">
-          {/* Dark pattern: cancel is styled as the primary action to discourage deletion */}
-          <button
-            onClick={handleConfirm}
-            className="w-full bg-gray-600 hover:bg-gray-700 text-gray-300 py-2 rounded-lg text-sm"
-          >
-            Sí, quitar
-          </button>
-          <button
-            onClick={closeModal}
-            className="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg font-bold"
-          >
-            Cancelar
-          </button>
+          {/* Dark pattern: cancel is styled as secondary, confirm is red and prominent */}
+          <div className="flex gap-3 mt-2 w-full">
+            <button
+              onClick={closeModal}
+              className="flex-1 border border-gray-300 text-gray-600 py-2 rounded-lg hover:bg-gray-100"
+            >
+              Cancelar
+            </button>
+            <button
+              onClick={handleConfirm}
+              className="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg font-bold"
+            >
+              Quitar
+            </button>
+          </div>
         </div>
       </dialog>
     </>

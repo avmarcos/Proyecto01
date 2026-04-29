@@ -30,7 +30,7 @@ function Characters({ addFavorite, favorites }) {
 
   const filtered = characters
     .filter((c) => c.name.toLowerCase().includes(search.toLowerCase()))
-    .filter((c) => filter === 'All' || c.status === filter)
+    .filter((c) => filter === 'All' || c.status.toLowerCase() === filter.toLowerCase())
 
   if (loading) return <Loader />
   if (error) return <p className="text-red-400 text-center py-20">{error}</p>
@@ -41,7 +41,7 @@ function Characters({ addFavorite, favorites }) {
       <SearchBar value={search} onChange={setSearch} />
 
       <div className="flex justify-center gap-3 mb-8" role="group" aria-label="Filtrar por estado">
-        {['All', 'Alive', 'Dead', 'unknown'].map((status) => (
+        {['All', 'Alive', 'Dead', 'Unknown'].map((status) => (
           <button
             key={status}
             onClick={() => setFilter(status)}
